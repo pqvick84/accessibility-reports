@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YLE.FI Accessibility Audit - Professional Report</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+    }
+    .report-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 50px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 { font-size: 2.8em; font-weight: 700; margin-bottom: 15px; }
+    .subtitle { font-size: 1.3em; opacity: 0.95; }
+    .content { padding: 60px; }
+    .section-title { font-size: 2em; color: #1e3c72; margin: 30px 0 20px; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+    .summary-card { background: white; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin: 20px 0; }
+    .summary-number { font-size: 3.5em; font-weight: 800; color: #dc3545; }
+    .cta-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px; margin-top: 60px; text-align: center; border-radius: 12px; }
+    .cta-button { display: inline-block; padding: 18px 40px; border-radius: 50px; font-size: 1.1em; font-weight: 700; text-decoration: none; background: white; color: #1e3c72; margin: 20px 10px; }
+    .cta-button:hover { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <div class="report-wrapper">
+    <div class="header">
+      <div class="logo" style="font-size: 1.2em; margin-bottom: 20px;">🔍 PROFESSIONAL ACCESSIBILITY AUDIT</div>
+      <h1>YLE.FI Compliance Report</h1>
+      <div class="subtitle">WCAG 2.0 Level AA Accessibility Analysis</div>
+      <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+        <strong>Date:</strong> February 12, 2026 | <strong>Pages:</strong> 3 | <strong>Standard:</strong> WCAG 2.0 AA
+      </div>
+    </div>
+
+    <div class="content">
+      <h2 class="section-title">📊 Executive Summary</h2>
+      <div class="summary-card">
+        <div class="summary-number">8</div>
+        <div>Critical Accessibility Errors Found</div>
+      </div>
+
+      <p style="font-size: 1.1em; margin: 30px 0;">
+        This accessibility audit examined three pages from yle.fi and identified <strong>8 WCAG 2.0 Level AA violations</strong>:
+      </p>
+
+      <ul style="font-size: 1.05em; line-height: 2; margin-left: 30px;">
+        <li><strong>5 Color Contrast Issues</strong> - Text contrast ratios below 4.5:1 minimum</li>
+        <li><strong>3 Missing Accessible Labels</strong> - Interactive elements without screen reader support</li>
+      </ul>
+
+      <div style="background: #fff9e6; border: 2px solid #ffc107; border-radius: 12px; padding: 30px; margin: 40px 0;">
+        <h3 style="color: #856404; margin-bottom: 15px;">⚖️ Legal Compliance Warning</h3>
+        <p style="color: #856404;">
+          These violations may not meet EU and Finnish accessibility requirements:
+          <br>• European Accessibility Act (EAA)
+          <br>• Finnish Digital Services Act (306/2019)
+          <br>• WCAG 2.1 Level AA standard
+        </p>
+      </div>
+
+      <h2 class="section-title">🔍 Key Findings</h2>
+      
+      <div style="background: #fff5f5; border-left: 5px solid #dc3545; padding: 25px; margin: 20px 0; border-radius: 8px;">
+        <h3 style="color: #dc3545; margin-bottom: 15px;">1. Color Contrast Failures</h3>
+        <p><strong>Pages affected:</strong> Homepage, Sports section</p>
+        <p><strong>Issue:</strong> "LIVE" button (4.32:1) and "TV2" labels (4.41:1) fail to meet 4.5:1 minimum contrast ratio.</p>
+        <p><strong>Impact:</strong> Users with low vision or color blindness cannot read text clearly.</p>
+        <p><strong>Fix:</strong> Update text colors to #fdfeff or #fbfcfd.</p>
+      </div>
+
+      <div style="background: #fff5f5; border-left: 5px solid #dc3545; padding: 25px; margin: 20px 0; border-radius: 8px;">
+        <h3 style="color: #dc3545; margin-bottom: 15px;">2. Empty Link Content</h3>
+        <p><strong>Pages affected:</strong> All pages (footer)</p>
+        <p><strong>Issue:</strong> Footer logo link contains SVG but no accessible text.</p>
+        <p><strong>Impact:</strong> Screen reader users cannot identify link purpose.</p>
+        <p><strong>Fix:</strong> Add aria-label="Yle etusivu" to the anchor element.</p>
+      </div>
+
+      <h2 class="section-title">💡 Recommendations</h2>
+      <ol style="font-size: 1.05em; line-height: 2; margin-left: 30px;">
+        <li>Fix color contrast ratios (high priority, quick CSS fix)</li>
+        <li>Add accessible labels to all interactive elements</li>
+        <li>Implement automated testing in CI/CD pipeline</li>
+        <li>Conduct manual testing with screen readers</li>
+        <li>Schedule regular accessibility audits</li>
+      </ol>
+    </div>
+
+    <div class="cta-section">
+      <h2 style="font-size: 2.5em; margin-bottom: 20px;">🚀 This is Just the Beginning</h2>
+      <p style="font-size: 1.3em; margin-bottom: 30px;">
+        This sample audit covered only 3 pages with automated testing.<br>
+        Get a <strong>comprehensive accessibility audit</strong> that goes far deeper.
+      </p>
+
+      <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 10px; margin: 30px 0; text-align: left;">
+        <h3 style="font-size: 1.5em; margin-bottom: 15px;">Full Audit Includes:</h3>
+        <ul style="font-size: 1.1em; line-height: 2;">
+          <li>✅ Complete site coverage (all pages, templates, user flows)</li>
+          <li>✅ Manual expert review with assistive technologies</li>
+          <li>✅ WCAG 2.1 AAA testing (gold standard)</li>
+          <li>✅ Detailed remediation plan with code samples</li>
+          <li>✅ Legal compliance certification</li>
+          <li>✅ Ongoing monitoring & monthly reports</li>
+        </ul>
+      </div>
+
+      <div style="font-size: 1.5em; margin: 30px 0;">
+        Full Accessibility Audit starting at <strong style="font-size: 1.8em; color: #ffc107;">€2,500</strong>
+      </div>
+
+      <a href="mailto:patrick@qvick.com?subject=Full%20Accessibility%20Audit%20Request" class="cta-button">
+        Request Full Audit
+      </a>
+      <a href="mailto:patrick@qvick.com?subject=Accessibility%20Consultation" class="cta-button">
+        Schedule Consultation
+      </a>
+
+      <p style="margin-top: 30px; font-size: 0.95em;">
+        ✨ <strong>Limited Time:</strong> Mention this sample report and get 15% off your first full audit
+      </p>
+    </div>
+
+    <div style="padding: 40px; background: #f8f9fa; text-align: center; color: #666;">
+      <div style="font-size: 1.3em; font-weight: 700; color: #1e3c72; margin-bottom: 10px;">OpenClaw Accessibility Services</div>
+      <p>Professional WCAG Compliance Auditing & Consulting</p>
+      <p style="margin-top: 15px;">
+        Generated: February 12, 2026 | 
+        <a href="mailto:patrick@qvick.com" style="color: #667eea;">patrick@qvick.com</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
